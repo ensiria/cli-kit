@@ -18,7 +18,9 @@ see [SECURITY.md](SECURITY.md).
 Small fixes (a typo, a wrong message, an obvious bug with its test) can go straight to a pull request. Anything
 larger starts from an issue where the shape was agreed.
 
-- Branch from `develop` and open the pull request against `develop`; `main` is what is released.
+- Branch from `develop` and open the pull request against `develop`; `main` is what is released. Neither takes a
+  direct push or a force push: every change is a pull request, merged once the checks pass and a maintainer approved
+  it.
 - One change per pull request, with its tests.
 - `pnpm checks` passes locally: it is what the CI runs (types, lint, tests, build).
 
@@ -63,16 +65,21 @@ node examples/gallery.ts                     # every helper, drawn
 | `feat!` / `fix!`, or a `BREAKING CHANGE:` footer | a change that breaks existing code | major (minor while 0.x) |
 | `perf`, `refactor`, `docs`, `test`, `style`, `build`, `ci`, `chore`, `revert` | everything else | none |
 
-`node tools/check-commits/check-commits.mts --from origin/develop` checks a branch's commits; the CI checks them too.
+The message, body included, explains the change on its own: no decision ids, numbered notes or other repositories a
+reader of this history cannot open. `node tools/check-commits/check-commits.mts --from origin/develop` checks a
+branch's commits, their type and these references; the CI checks them too. `pnpm refs:check`, part of `pnpm checks`,
+checks the files for the same references.
 
 ## Releases
 
-Merging `develop` into `main` releases the package (`.github/workflows/release.yml`, with
+Merging `develop` into `main` (a pull request, like any other change) releases the package (`.github/workflows/release.yml`, with
 [Nx release](https://nx.dev/features/manage-releases)): the checks run, the version comes from the commits since the
 last release (while the version is 0.x, a breaking change bumps the minor and a feature or a fix the patch, so
 `^0.1.0` gets features and fixes, never a break), `CHANGELOG.md` and the GitHub release are written, the release
 commit and its `v<version>` tag go to `main`, the package is staged on npm with provenance through trusted publishing
-(no token), and the release commit goes back to `develop`.
+(no token), and the release commit goes back to `develop`. Those two pushes are the only direct ones the branches take: they
+come from the organisation's release app (a GitHub App with write access to the contents, the rules' one exemption),
+whose token the workflow makes for each run from the `RELEASE_APP_KEY` secret of the `npm` environment.
 
 A staged version is not public yet: npm trusts the workflow to stage only, so a maintainer approves each version with
 2FA, which keeps a compromised workflow from shipping one on its own:

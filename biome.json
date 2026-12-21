@@ -161,7 +161,7 @@
       }
     },
     {
-      "includes": ["src/io.ts", "test/io.test.ts"],
+      "includes": ["src/io.ts", "test/io.test.ts", "src/testing.ts", "test/testing.test.ts"],
       "linter": {
         "rules": {
           "style": {
