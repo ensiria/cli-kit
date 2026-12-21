@@ -1,3 +1,13 @@
+## 0.1.4 (2026-12-21)
+
+### 🚀 Features
+
+- **testing:** add a run's temporary folder and runPackageScript ([c32508a](https://github.com/ensiria/cli-kit/commit/c32508a))
+
+### ❤️ Thank You
+
+- JasonScoppetta @JasonScoppetta
+
 ## 0.1.3 (2026-10-31)
 
 ### 🩹 Fixes
