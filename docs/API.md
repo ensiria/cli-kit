@@ -372,6 +372,11 @@ A new script built on the kit is added to `scripts.json`, then `cli-kit docs` is
 | `createTestIo({ tty?, columns?, env?, input?, argv? })` | A fake terminal: `io`, `stdout()`, `stderr()`, `output()` (both, in order), `type(text)`, `endInput()`, `signal(name)`, `exitedWith()`, `exitCode()` |
 | `runScript(script, argv?, options?)` | Runs a script on a fake terminal: `{ exitCode, stdout, stderr, rawStdout, rawStderr }` (the plain ones without escape codes) |
 | `runScriptProcess(path, argv?, env?)` | Runs a script file as its own Node process, colour off and only `env` in its environment: `{ exitCode, stdout, stderr }`; for an entry that calls `.run()` when loaded |
+| `runPackageScript(packageDir, name, argv?, timeoutMs?)` | Runs a `package.json` script as a package manager would (its folder, every `node_modules/.bin` up from it on `PATH`, colour off), killed past `timeoutMs` (60 s): `{ exitCode, stdout, stderr }`; each argument a plain word |
+| `makeRunTempFolder(prefix)` | For the test runner's global setup: gives the run a temporary folder of its own (`TMPDIR` points there for the workers and the processes they start) and returns the teardown that removes it, passed or failed |
+| `tempDir(prefix)` | A test's temporary folder in the run's folder, spaces allowed in the prefix; throws when the run has none |
+| `runTempFolder()` | The run's temporary folder, or `undefined` outside a run that has one |
+| `systemTempDir()` | The system's temporary folder, also while a run points `os.tmpdir()` at its own: for a file every run must share, such as a lock |
 
 ```ts
 const run = await runScript(script, ["--check"], { tty: true, env: { CI: "1" } });
